@@ -100,10 +100,15 @@ export default function App() {
   const fetchVersions = async (hypoId: string) => {
     try {
       const res = await fetch(`/api/versions/${hypoId}`);
+      if (!res.ok) throw new Error('Backend unavailable');
       const data = await res.json();
       setVersions(data);
     } catch (error) {
-      console.error("Error fetching versions:", error);
+      console.warn("Backend unavailable, falling back to localStorage");
+      const localVersions = localStorage.getItem(`prd_versions_${hypoId}`);
+      if (localVersions) {
+        setVersions(JSON.parse(localVersions));
+      }
     }
   };
 
@@ -111,6 +116,15 @@ export default function App() {
     if (!selectedHypothesis || !prd) return;
     setIsFinalizing(true);
     const versionId = `v${versions.length + 1}.0`;
+    const newVersion = {
+      id: `${selectedHypothesis.id}-${Date.now()}`,
+      hypothesis_id: selectedHypothesis.id,
+      title: selectedHypothesis.title,
+      content: prd,
+      version_id: versionId,
+      created_at: new Date().toISOString()
+    };
+
     try {
       const res = await fetch('/api/versions', {
         method: 'POST',
@@ -122,11 +136,17 @@ export default function App() {
           version_id: versionId
         })
       });
+      
       if (res.ok) {
         fetchVersions(selectedHypothesis.id);
+      } else {
+        throw new Error('Backend save failed');
       }
     } catch (error) {
-      console.error("Error finalizing PRD:", error);
+      console.warn("Saving to localStorage as fallback");
+      const updatedVersions = [newVersion, ...versions];
+      setVersions(updatedVersions);
+      localStorage.setItem(`prd_versions_${selectedHypothesis.id}`, JSON.stringify(updatedVersions));
     } finally {
       setIsFinalizing(false);
     }
