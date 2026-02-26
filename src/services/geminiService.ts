@@ -1,7 +1,12 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
 const getApiKey = () => {
-  return process.env.GEMINI_API_KEY || "";
+  // Try to get from process.env (replaced by Vite) or import.meta.env
+  try {
+    return process.env.GEMINI_API_KEY || (import.meta as any).env?.VITE_GEMINI_API_KEY || "";
+  } catch (e) {
+    return "";
+  }
 };
 
 const ai = new GoogleGenAI({ apiKey: getApiKey() });
