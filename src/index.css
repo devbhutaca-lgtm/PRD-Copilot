@@ -5,29 +5,43 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
-  --color-brand-50: #f0fdf4;
-  --color-brand-100: #dcfce7;
-  --color-brand-500: #22c55e;
-  --color-brand-600: #16a34a;
-  --color-brand-700: #15803d;
+  --color-google-blue: #1a73e8;
+  --color-google-red: #ea4335;
+  --color-google-yellow: #fbbc05;
+  --color-google-green: #34a853;
+  
+  --color-brand-50: #e8f0fe;
+  --color-brand-100: #d2e3fc;
+  --color-brand-500: #1a73e8;
+  --color-brand-600: #1967d2;
+  --color-brand-700: #185abc;
 }
 
 @layer base {
   body {
-    @apply font-sans bg-slate-50 text-slate-900 antialiased;
+    @apply font-sans bg-white text-[#3c4043] antialiased;
   }
 }
 
-.markdown-body {
-  @apply text-slate-800 leading-relaxed;
+.google-shadow {
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,.30), 0 1px 3px 1px rgba(60,64,67,.15);
 }
-.markdown-body h1 { @apply text-3xl font-bold mt-8 mb-4 border-b pb-2; }
-.markdown-body h2 { @apply text-2xl font-bold mt-6 mb-3; }
-.markdown-body h3 { @apply text-xl font-bold mt-4 mb-2; }
+
+.google-shadow-hover {
+  box-shadow: 0 1px 3px 0 rgba(60,64,67,.30), 0 4px 8px 3px rgba(60,64,67,.15);
+}
+
+.markdown-body {
+  @apply text-[#3c4043] leading-relaxed;
+}
+.markdown-body h1 { @apply text-3xl font-medium mt-8 mb-4 border-b pb-2 text-[#202124]; }
+.markdown-body h2 { @apply text-2xl font-medium mt-6 mb-3 text-[#202124]; }
+.markdown-body h3 { @apply text-xl font-medium mt-4 mb-2 text-[#202124]; }
 .markdown-body p { @apply mb-4; }
 .markdown-body ul { @apply list-disc pl-6 mb-4; }
 .markdown-body ol { @apply list-decimal pl-6 mb-4; }
 .markdown-body li { @apply mb-1; }
-.markdown-body blockquote { @apply border-l-4 border-slate-300 pl-4 italic my-4; }
+.markdown-body blockquote { @apply border-l-4 border-google-blue pl-4 italic my-4 bg-blue-50 py-2; }
 .markdown-body code { @apply bg-slate-100 px-1 rounded font-mono text-sm; }
+
 
