@@ -27,7 +27,9 @@ import {
   Menu,
   MoreVertical,
   Share2,
-  Trash2
+  Trash2,
+  ChevronLeft,
+  Layers
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import Markdown from 'react-markdown';
@@ -173,133 +175,113 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      {/* Google Style Header */}
-      <header className="h-16 border-b bg-white flex items-center justify-between px-4 sticky top-0 z-50">
-        <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-            <Menu className="w-5 h-5 text-gray-600" />
-          </button>
-          <div className="flex items-center gap-1 cursor-pointer" onClick={reset}>
-            <span className="text-2xl font-medium tracking-tight flex items-center">
-              <span className="text-google-blue">P</span>
-              <span className="text-google-red">R</span>
-              <span className="text-google-yellow">D</span>
-              <span className="ml-1 text-gray-600">Copilot</span>
-            </span>
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      {/* Simple Header */}
+      <header className="h-14 border-b bg-white flex items-center justify-between px-6 sticky top-0 z-50">
+        <div className="flex items-center gap-3">
+          <div className="w-7 h-7 bg-slate-900 rounded flex items-center justify-center">
+            <Layers className="text-white w-4 h-4" />
           </div>
+          <h1 className="font-semibold text-base tracking-tight text-slate-900 cursor-pointer" onClick={reset}>
+            PRD Copilot
+          </h1>
         </div>
         
-        <div className="flex-1 max-w-2xl mx-8 hidden md:block">
+        <div className="flex items-center gap-4">
           {view !== 'setup' && (
-            <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search className="h-4 w-4 text-gray-400" />
-              </div>
-              <input 
-                type="text"
-                readOnly
-                value={`${context.domain} • ${context.targetAudience}`}
-                className="block w-full pl-10 pr-3 py-2 border border-transparent bg-gray-100 rounded-full text-sm leading-5 text-gray-900 focus:outline-none focus:bg-white focus:ring-1 focus:ring-google-blue focus:border-google-blue transition duration-150 ease-in-out"
-              />
-            </div>
+            <button 
+              onClick={reset}
+              className="text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
+            >
+              New Project
+            </button>
           )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-            <Settings className="w-5 h-5 text-gray-600" />
-          </button>
-          <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-            <Grid className="w-5 h-5 text-gray-600" />
-          </button>
-          <div className="h-8 w-8 rounded-full bg-google-blue text-white flex items-center justify-center font-medium text-sm ml-2">
-            D
+          <div className="h-7 w-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
+            <Users className="w-3.5 h-3.5 text-slate-500" />
           </div>
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col overflow-hidden">
         <AnimatePresence mode="wait">
           {view === 'setup' && (
             <motion.div 
               key="setup"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="flex-1 flex flex-col items-center justify-center px-6 -mt-16"
+              className="flex-1 flex flex-col items-center justify-center p-6"
             >
-              <div className="mb-8 text-center">
-                <h1 className="text-7xl font-medium tracking-tight mb-8">
-                  <span className="text-google-blue">P</span>
-                  <span className="text-google-red">R</span>
-                  <span className="text-google-yellow">D</span>
-                  <span className="text-google-blue">C</span>
-                  <span className="text-google-green">o</span>
-                  <span className="text-google-red">p</span>
-                  <span className="text-google-blue">i</span>
-                  <span className="text-google-yellow">l</span>
-                  <span className="text-google-green">o</span>
-                  <span className="text-google-red">t</span>
-                </h1>
-              </div>
-
-              <div className="w-full max-w-2xl space-y-6">
-                <div className="google-shadow rounded-full bg-white flex items-center px-5 py-3 border border-transparent hover:border-gray-200 focus-within:border-transparent focus-within:google-shadow-hover transition-all">
-                  <Search className="w-5 h-5 text-gray-400 mr-3" />
-                  <input 
-                    type="text"
-                    placeholder="Enter product domain (e.g. Fintech, EdTech)..."
-                    className="flex-1 outline-none text-lg text-gray-800"
-                    value={context.domain}
-                    onChange={(e) => setContext({...context, domain: e.target.value})}
-                  />
+              <div className="w-full max-w-xl space-y-8">
+                <div className="space-y-2 text-center">
+                  <h2 className="text-3xl font-bold text-slate-900">Start a new project</h2>
+                  <p className="text-slate-500">Define your product context to generate roadmap hypotheses.</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="google-shadow rounded-2xl bg-white p-4 border border-gray-100">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">Target Audience</label>
-                    <input 
-                      type="text"
-                      placeholder="Who is this for?"
-                      className="w-full outline-none text-gray-800"
-                      value={context.targetAudience}
-                      onChange={(e) => setContext({...context, targetAudience: e.target.value})}
-                    />
+                <div className="bg-white rounded-xl border border-slate-200 p-8 space-y-6 card-shadow">
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Product Domain</label>
+                        <input 
+                          type="text" 
+                          placeholder="e.g. Fintech, SaaS"
+                          className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none transition-all text-sm"
+                          value={context.domain}
+                          onChange={(e) => setContext({...context, domain: e.target.value})}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Target Audience</label>
+                        <input 
+                          type="text" 
+                          placeholder="e.g. SMB Owners"
+                          className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none transition-all text-sm"
+                          value={context.targetAudience}
+                          onChange={(e) => setContext({...context, targetAudience: e.target.value})}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Key Pain Points</label>
+                      <textarea 
+                        placeholder="What problems are you solving?"
+                        rows={3}
+                        className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none transition-all text-sm resize-none"
+                        value={context.painPoints}
+                        onChange={(e) => setContext({...context, painPoints: e.target.value})}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Strategic Goals</label>
+                      <textarea 
+                        placeholder="What does success look like?"
+                        rows={2}
+                        className="w-full px-4 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-slate-900 focus:border-transparent outline-none transition-all text-sm resize-none"
+                        value={context.goals}
+                        onChange={(e) => setContext({...context, goals: e.target.value})}
+                      />
+                    </div>
                   </div>
-                  <div className="google-shadow rounded-2xl bg-white p-4 border border-gray-100">
-                    <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">Strategic Goals</label>
-                    <input 
-                      type="text"
-                      placeholder="What is the goal?"
-                      className="w-full outline-none text-gray-800"
-                      value={context.goals}
-                      onChange={(e) => setContext({...context, goals: e.target.value})}
-                    />
-                  </div>
-                </div>
 
-                <div className="google-shadow rounded-2xl bg-white p-4 border border-gray-100">
-                  <label className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 block">Key Pain Points</label>
-                  <textarea 
-                    placeholder="Describe the problems you're solving..."
-                    rows={2}
-                    className="w-full outline-none text-gray-800 resize-none"
-                    value={context.painPoints}
-                    onChange={(e) => setContext({...context, painPoints: e.target.value})}
-                  />
-                </div>
-
-                <div className="flex justify-center gap-3 pt-4">
                   <button 
                     onClick={handleGenerateHypotheses}
                     disabled={isGenerating || !context.domain || !context.targetAudience}
-                    className="px-6 py-2.5 bg-gray-50 text-gray-700 font-medium rounded hover:bg-gray-100 border border-transparent hover:border-gray-300 transition-all disabled:opacity-50"
+                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 disabled:bg-slate-200 text-white font-bold rounded-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
                   >
-                    {isGenerating ? "Generating..." : "Generate Hypotheses"}
-                  </button>
-                  <button className="px-6 py-2.5 bg-gray-50 text-gray-700 font-medium rounded hover:bg-gray-100 border border-transparent hover:border-gray-300 transition-all">
-                    I'm Feeling Lucky
+                    {isGenerating ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        Analyzing...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4" />
+                        Generate Roadmap
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
@@ -309,24 +291,19 @@ export default function App() {
           {view === 'dashboard' && (
             <motion.div 
               key="dashboard"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="p-8 max-w-7xl mx-auto w-full"
+              className="flex-1 p-8 max-w-6xl mx-auto w-full overflow-y-auto"
             >
               <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-4">
-                  <div className="h-12 w-12 bg-google-blue rounded-xl flex items-center justify-center text-white">
-                    <LayoutDashboard className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-medium text-gray-900">Roadmap Hypotheses</h2>
-                    <p className="text-sm text-gray-500">Prioritize your strategic opportunities</p>
-                  </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-slate-900">Roadmap Hypotheses</h2>
+                  <p className="text-sm text-slate-500">Strategic opportunities for {context.domain}</p>
                 </div>
                 <button 
                   onClick={() => setView('setup')}
-                  className="px-4 py-2 text-google-blue font-medium hover:bg-blue-50 rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors border rounded-lg"
                 >
                   Edit Context
                 </button>
@@ -336,41 +313,38 @@ export default function App() {
                 {hypotheses.map((hypo, idx) => (
                   <motion.div 
                     key={hypo.id}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.05 }}
-                    className="google-shadow bg-white rounded-2xl p-6 border border-gray-100 hover:google-shadow-hover transition-all flex flex-col group"
+                    className="bg-white rounded-xl border border-slate-200 p-6 card-shadow hover:card-shadow-hover transition-all flex flex-col group"
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex gap-2">
                         <span className={cn(
-                          "px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider",
-                          hypo.impact === 'High' ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
+                          "px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border",
+                          hypo.impact === 'High' ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-700 border-slate-200"
                         )}>
                           {hypo.impact} Impact
                         </span>
                       </div>
-                      <button className="p-1 text-gray-400 hover:text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <MoreVertical className="w-4 h-4" />
-                      </button>
                     </div>
 
-                    <h3 className="text-lg font-medium text-gray-900 mb-3 leading-tight">{hypo.title}</h3>
-                    <p className="text-sm text-gray-600 mb-6 flex-1 line-clamp-4 italic">"{hypo.statement}"</p>
+                    <h3 className="font-bold text-slate-900 mb-2 leading-tight">{hypo.title}</h3>
+                    <p className="text-sm text-slate-600 mb-6 flex-1 italic line-clamp-3">"{hypo.statement}"</p>
 
-                    <div className="space-y-4 pt-4 border-t border-gray-50">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-500 font-medium">Confidence Score</span>
-                        <span className="text-google-blue font-bold">{hypo.confidence}%</span>
+                    <div className="space-y-4 pt-4 border-t border-slate-50">
+                      <div className="flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                        <span>Confidence</span>
+                        <span className="text-slate-900">{hypo.confidence}%</span>
                       </div>
-                      <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
-                        <div className="h-full bg-google-blue rounded-full" style={{ width: `${hypo.confidence}%` }} />
+                      <div className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                        <div className="h-full bg-slate-900 rounded-full" style={{ width: `${hypo.confidence}%` }} />
                       </div>
                       <button 
                         onClick={() => handleExpandToPRD(hypo)}
-                        className="w-full py-2 bg-google-blue text-white rounded-lg font-medium text-sm hover:bg-brand-600 transition-colors flex items-center justify-center gap-2"
+                        className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-2 transition-all"
                       >
-                        Create PRD <ArrowRight className="w-4 h-4" />
+                        Expand to PRD <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </motion.div>
@@ -388,99 +362,79 @@ export default function App() {
               className="flex-1 flex overflow-hidden"
             >
               {/* Sidebar */}
-              <div className="w-72 border-r bg-gray-50 flex flex-col">
-                <div className="p-6 border-b bg-white">
+              <div className="w-64 border-r bg-slate-50 flex flex-col">
+                <div className="p-4 border-b bg-white">
                   <button 
                     onClick={() => setView('dashboard')}
-                    className="flex items-center gap-2 text-sm text-gray-600 hover:text-google-blue transition-colors font-medium"
+                    className="flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-900 transition-colors uppercase tracking-widest"
                   >
-                    <ArrowRight className="w-4 h-4 rotate-180" /> Back to Dashboard
+                    <ChevronLeft className="w-4 h-4" /> Dashboard
                   </button>
                 </div>
                 
                 <div className="flex-1 overflow-y-auto p-4 space-y-6">
                   <div>
-                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2">Versions</h3>
+                    <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 px-2">History</h3>
                     <div className="space-y-1">
                       {versions.map((v) => (
                         <button 
                           key={v.id}
                           onClick={() => setPrd(v.content)}
-                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-between group"
+                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-white hover:card-shadow transition-all flex flex-col"
                         >
-                          <div className="flex items-center gap-3">
-                            <Clock className="w-4 h-4 text-gray-400" />
-                            <span className="text-sm font-medium text-gray-700">{v.version_id}</span>
-                          </div>
-                          <span className="text-[10px] text-gray-400 group-hover:text-gray-600">
-                            {new Date(v.created_at).toLocaleDateString()}
+                          <span className="text-xs font-bold text-slate-900">{v.version_id}</span>
+                          <span className="text-[10px] text-slate-400">
+                            {new Date(v.created_at).toLocaleDateString()} • {new Date(v.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </button>
                       ))}
                       {versions.length === 0 && (
-                        <p className="text-xs text-gray-400 italic px-3">No saved versions</p>
+                        <p className="text-[10px] text-slate-400 italic px-3">No versions saved</p>
                       )}
                     </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4 px-2">Actions</h3>
-                    <div className="space-y-1">
-                      <button onClick={downloadPDF} className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-3 text-sm text-gray-700">
-                        <Download className="w-4 h-4 text-gray-400" /> Download PDF
-                      </button>
-                      <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-3 text-sm text-gray-700">
-                        <Share2 className="w-4 h-4 text-gray-400" /> Share Document
-                      </button>
-                      <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-3 text-sm text-gray-700">
-                        <Trash2 className="w-4 h-4 text-gray-400" /> Delete Draft
-                      </button>
-                    </div>
+                  <div className="pt-4 border-t border-slate-200">
+                    <button onClick={downloadPDF} className="w-full text-left px-3 py-2 rounded-lg hover:bg-white hover:card-shadow transition-all flex items-center gap-3 text-xs font-medium text-slate-700">
+                      <Download className="w-4 h-4 text-slate-400" /> Download PDF
+                    </button>
+                    <button className="w-full text-left px-3 py-2 rounded-lg hover:bg-white hover:card-shadow transition-all flex items-center gap-3 text-xs font-medium text-slate-700">
+                      <Share2 className="w-4 h-4 text-slate-400" /> Share
+                    </button>
                   </div>
                 </div>
               </div>
 
               {/* Document Area */}
-              <div className="flex-1 bg-gray-100 overflow-y-auto p-8">
-                <div className="max-w-4xl mx-auto bg-white google-shadow rounded-sm min-h-full flex flex-col">
-                  <div className="h-1 bg-google-blue w-full" />
-                  
-                  <div className="px-12 py-8 border-b flex items-center justify-between bg-white sticky top-0 z-10">
-                    <div className="flex items-center gap-4">
-                      <div className="p-2 bg-blue-50 rounded-lg">
-                        <FileText className="w-6 h-6 text-google-blue" />
-                      </div>
-                      <div>
-                        <h2 className="text-xl font-medium text-gray-900 leading-none mb-1">
-                          {isGeneratingPRD ? "Drafting..." : selectedHypothesis?.title}
-                        </h2>
-                        <p className="text-xs text-gray-400 font-medium uppercase tracking-wider">Product Requirements Document</p>
-                      </div>
+              <div className="flex-1 bg-slate-100 overflow-y-auto p-8">
+                <div className="max-w-3xl mx-auto bg-white card-shadow rounded-lg min-h-full flex flex-col">
+                  <div className="px-10 py-6 border-b flex items-center justify-between bg-white sticky top-0 z-10 rounded-t-lg">
+                    <div>
+                      <h2 className="text-lg font-bold text-slate-900 leading-none mb-1">
+                        {isGeneratingPRD ? "Generating..." : selectedHypothesis?.title}
+                      </h2>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Product Requirements Document</p>
                     </div>
                     
                     {!isGeneratingPRD && (
                       <button 
                         onClick={handleFinalize}
                         disabled={isFinalizing}
-                        className="px-6 py-2 bg-google-blue text-white rounded font-medium hover:bg-brand-600 transition-all flex items-center gap-2 disabled:opacity-50"
+                        className="px-4 py-2 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition-all flex items-center gap-2 disabled:opacity-50"
                       >
-                        {isFinalizing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                        Finalize Version
+                        {isFinalizing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                        Commit Version
                       </button>
                     )}
                   </div>
 
-                  <div className="flex-1 px-16 py-12" ref={prdRef}>
+                  <div className="flex-1 px-12 py-10" ref={prdRef}>
                     {isGeneratingPRD ? (
                       <div className="h-full flex flex-col items-center justify-center space-y-6 py-20">
-                        <div className="flex gap-1">
-                          <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} className="w-3 h-3 rounded-full bg-google-blue" />
-                          <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} className="w-3 h-3 rounded-full bg-google-red" />
-                          <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} className="w-3 h-3 rounded-full bg-google-yellow" />
-                        </div>
+                        <Loader2 className="w-8 h-8 text-slate-900 animate-spin" />
                         <div className="text-center">
-                          <p className="text-lg font-medium text-gray-900">Gemini is writing your document</p>
-                          <p className="text-sm text-gray-500">Applying product management best practices...</p>
+                          <p className="text-sm font-bold text-slate-900">Drafting PRD</p>
+                          <p className="text-xs text-slate-500">Synthesizing requirements and workflows...</p>
                         </div>
                       </div>
                     ) : (
